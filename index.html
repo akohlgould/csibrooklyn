@@ -54,8 +54,79 @@
             </li>
           </ul>
         </section>
+
+        <div class="ornament ornament-subtle" aria-hidden="true">
+          <span class="rule"></span>
+        </div>
+
+        <section class="signup-section" aria-labelledby="signup-heading">
+          <h2 id="signup-heading" class="section-label">Learn More</h2>
+          <form class="signup-form" id="signup-form" data-endpoint="">
+            <div class="input-row">
+              <label class="sr-only" for="signup-name">Name</label>
+              <input
+                id="signup-name"
+                name="name"
+                type="text"
+                placeholder="Name"
+                autocomplete="name"
+                required
+              />
+              <label class="sr-only" for="signup-email">Email</label>
+              <input
+                id="signup-email"
+                name="email"
+                type="email"
+                placeholder="Email"
+                autocomplete="email"
+                required
+              />
+            </div>
+            <button type="submit" class="gold-button">Sign Up</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
       </div>
     </section>
   </main>
+
+  <script>
+    const form = document.getElementById("signup-form");
+    const statusEl = document.getElementById("form-status");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const endpoint = form.dataset.endpoint.trim();
+      const submitBtn = form.querySelector("button[type='submit']");
+      const data = Object.fromEntries(new FormData(form).entries());
+
+      if (!endpoint) {
+        form.reset();
+        statusEl.textContent = "Thank you for your interest.";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      statusEl.textContent = "Sending…";
+
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(data),
+        });
+        if (!res.ok) throw new Error("Request failed");
+        form.reset();
+        statusEl.textContent = "Thank you — we’ll be in touch.";
+      } catch {
+        statusEl.textContent = "Something went wrong. Please try again.";
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
 </body>
 </html>

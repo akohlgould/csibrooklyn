@@ -255,11 +255,115 @@ body {
   outline: none;
 }
 
+/* Learn More Sign-Up Form */
+.signup-section {
+  margin-top: 0.25rem;
+}
+
+.signup-section .section-label {
+  margin-bottom: 1rem;
+}
+
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  max-width: 420px;
+  margin-inline: auto;
+}
+
+.input-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.signup-form input {
+  width: 100%;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.05rem;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px solid rgba(185, 143, 52, 0.36);
+  border-radius: 3px;
+  padding: 0.55rem 0.75rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.signup-form input::placeholder {
+  color: var(--ink-muted);
+  opacity: 0.85;
+}
+
+.signup-form input:focus {
+  outline: none;
+  border-color: var(--gold-mid);
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.gold-button {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: linear-gradient(180deg, #ecd692 0%, #c9a144 100%);
+  border: 1px solid var(--gold-dark);
+  border-radius: 3px;
+  padding: 0.6rem 1.75rem;
+  cursor: pointer;
+  box-shadow:
+    0 2px 6px rgba(45, 34, 18, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition: filter 0.2s ease, transform 0.15s ease;
+}
+
+.gold-button:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+
+.gold-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.gold-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.form-status {
+  margin: 0;
+  min-height: 1.25em;
+  font-size: 0.98rem;
+  font-style: italic;
+  color: var(--gold-dark);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 @media (max-width: 540px) {
   .leaders-list {
     grid-template-columns: 1fr;
     gap: 0.75rem;
     max-width: 240px;
     margin-inline: auto;
+  }
+
+  .input-row {
+    grid-template-columns: 1fr;
   }
 }
