@@ -110,15 +110,19 @@
       statusEl.textContent = "Sending…";
 
       try {
+        const isAppsScript = endpoint.includes("script.google.com");
         const res = await fetch(endpoint, {
           method: "POST",
+          mode: isAppsScript ? "no-cors" : "cors",
           headers: {
-            "Content-Type": "application/json",
+            "Content-Type": isAppsScript
+              ? "text/plain;charset=utf-8"
+              : "application/json",
             Accept: "application/json",
           },
           body: JSON.stringify(data),
         });
-        if (!res.ok) throw new Error("Request failed");
+        if (!isAppsScript && !res.ok) throw new Error("Request failed");
         form.reset();
         statusEl.textContent = "Thank you — we’ll be in touch.";
       } catch {
