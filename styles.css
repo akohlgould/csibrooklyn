@@ -228,6 +228,37 @@ body {
   color: var(--ink-muted);
 }
 
+/* Kehilla & Supporters */
+.supporters-section {
+  margin: 0;
+}
+
+.supporters-section .section-label {
+  margin-bottom: 0.95rem;
+}
+
+.supporters-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem 1.5rem;
+}
+
+.supporter-item {
+  font-size: 1.24rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  padding: 0.45rem 1.1rem;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.38);
+  border: 1px solid rgba(185, 143, 52, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
 /* Contact & Minyan Times */
 .contact-block {
   margin: 0;
