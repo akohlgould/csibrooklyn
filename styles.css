@@ -276,14 +276,6 @@ body {
   text-decoration: none;
 }
 
-.donate-handle {
-  margin: 0;
-  font-size: 0.96rem;
-  font-style: italic;
-  letter-spacing: 0.04em;
-  color: var(--ink-muted);
-}
-
 /* Contact & Minyan Times */
 .contact-block {
   margin: 0;
